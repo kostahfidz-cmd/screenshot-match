@@ -6,7 +6,7 @@ import { makhrajGroups, letters, practiceIds } from '@/lib/curriculum';
 import { studyStats, groupProgress, dayKey } from '@/lib/learning';
 import { pageHead } from '@/lib/metadata';
 import book from '@/assets/my-tahsin-book.asset.json';
-export const Route=createFileRoute('/')({head:()=>pageHead('Beranda','Belajar tahsin, tajwid, dan makharijul huruf secara mandiri. Mulai perjalanan dekat dengan Al-Qur’an bersama My Tahsin.'),component:Home});
+export const Route=createFileRoute('/')({head:()=>pageHead('Beranda','Belajar tahsin, tajwid, dan makharijul huruf secara mandiri. Mulai perjalanan dekat dengan Al-Qur’an bersama QIRA’A.'),component:Home});
 function Home() {
   const {rows,profile}=useLearning();const stats=studyStats(rows);const target=profile?.daily_target??15;
   const name=profile?.display_name?.trim().split(' ')[0]||'Sahabat';

@@ -45,7 +45,7 @@ export function AuthProvider({children}:{children:ReactNode}) {
     } catch {setError('Belum berhasil. Periksa email dan kata sandi Anda, lalu coba lagi.');} finally {setBusy(false);}
   }
   return <AuthContext.Provider value={{user,ready,openAuth:()=>{setMode('login');setError('');setSent('');setOpen(true);}}}>{children}
-    <Dialog open={open} onOpenChange={setOpen}><DialogContent className="max-w-sm rounded-xl"><DialogTitle className="font-display text-2xl">{mode==='signup'?'Mulai perjalananmu':mode==='forgot'?'Lupa kata sandi':'Selamat datang kembali'}</DialogTitle><DialogDescription>{mode==='forgot'?'Kami akan mengirim tautan pemulihan ke email Anda.':'Masuk untuk menyimpan progres belajar My Tahsin.'}</DialogDescription>
+    <Dialog open={open} onOpenChange={setOpen}><DialogContent className="max-w-sm rounded-xl"><DialogTitle className="font-display text-2xl">{mode==='signup'?'Mulai perjalananmu':mode==='forgot'?'Lupa kata sandi':'Selamat datang kembali'}</DialogTitle><DialogDescription>{mode==='forgot'?'Kami akan mengirim tautan pemulihan ke email Anda.':'Masuk untuk menyimpan progres belajar QIRA’A.'}</DialogDescription>
     {mode!=='forgot'&&<><Button variant="outline" className="google-button" onClick={async()=>{const result=await lovable.auth.signInWithOAuth('google',{redirect_uri:window.location.origin});if(result.error)setError('Google belum berhasil terhubung. Silakan coba lagi.');}}><GoogleMark/>Lanjutkan dengan Google</Button><div className="auth-divider">atau dengan email</div></>}
     <form className="auth-form" onSubmit={submit}>
       {mode==='signup'&&<label>Nama panggilan<input value={name} onChange={e=>setName(e.target.value)} required maxLength={60} autoComplete="nickname" placeholder="Nama Anda"/></label>}

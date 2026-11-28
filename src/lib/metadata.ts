@@ -1,3 +1,3 @@
 export function pageHead(title: string, description: string) {
-  return {meta:[{title:`${title} · My Tahsin`},{name:'description',content:description},{property:'og:title',content:`${title} · My Tahsin`},{property:'og:description',content:description},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]};
+  return {meta:[{title:`${title} · QIRA'A by quranmudah.id`},{name:'description',content:description},{property:'og:title',content:`${title} · QIRA'A by quranmudah.id`},{property:'og:description',content:description},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]};
 }

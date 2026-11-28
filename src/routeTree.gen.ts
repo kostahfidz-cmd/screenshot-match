@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as BelajarRouteImport } from './routes/belajar'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as ProfilRouteImport } from './routes/profil'
+import { Route as RekamanRouteImport } from './routes/rekaman'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as BelajarIndexRouteImport } from './routes/belajar.index'
 import { Route as BelajarRangkumanRouteImport } from './routes/belajar.rangkuman'
@@ -36,6 +37,11 @@ const DashboardRoute = DashboardRouteImport.update({
 const ProfilRoute = ProfilRouteImport.update({
   id: '/profil',
   path: '/profil',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RekamanRoute = RekamanRouteImport.update({
+  id: '/rekaman',
+  path: '/rekaman',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -64,6 +70,7 @@ export interface FileRoutesByFullPath {
   '/belajar': typeof BelajarRouteWithChildren
   '/dashboard': typeof DashboardRoute
   '/profil': typeof ProfilRoute
+  '/rekaman': typeof RekamanRoute
   '/reset-password': typeof ResetPasswordRoute
   '/belajar/rangkuman': typeof BelajarRangkumanRoute
   '/belajar/': typeof BelajarIndexRoute
@@ -73,6 +80,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRoute
   '/profil': typeof ProfilRoute
+  '/rekaman': typeof RekamanRoute
   '/reset-password': typeof ResetPasswordRoute
   '/belajar/rangkuman': typeof BelajarRangkumanRoute
   '/belajar': typeof BelajarIndexRoute
@@ -84,6 +92,7 @@ export interface FileRoutesById {
   '/belajar': typeof BelajarRouteWithChildren
   '/dashboard': typeof DashboardRoute
   '/profil': typeof ProfilRoute
+  '/rekaman': typeof RekamanRoute
   '/reset-password': typeof ResetPasswordRoute
   '/belajar/rangkuman': typeof BelajarRangkumanRoute
   '/belajar/': typeof BelajarIndexRoute
@@ -96,6 +105,7 @@ export interface FileRouteTypes {
     | '/belajar'
     | '/dashboard'
     | '/profil'
+    | '/rekaman'
     | '/reset-password'
     | '/belajar/rangkuman'
     | '/belajar/'
@@ -105,6 +115,7 @@ export interface FileRouteTypes {
     | '/'
     | '/dashboard'
     | '/profil'
+    | '/rekaman'
     | '/reset-password'
     | '/belajar/rangkuman'
     | '/belajar'
@@ -115,6 +126,7 @@ export interface FileRouteTypes {
     | '/belajar'
     | '/dashboard'
     | '/profil'
+    | '/rekaman'
     | '/reset-password'
     | '/belajar/rangkuman'
     | '/belajar/'
@@ -126,6 +138,7 @@ export interface RootRouteChildren {
   BelajarRoute: typeof BelajarRouteWithChildren
   DashboardRoute: typeof DashboardRoute
   ProfilRoute: typeof ProfilRoute
+  RekamanRoute: typeof RekamanRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
 }
 
@@ -157,6 +170,13 @@ declare module '@tanstack/react-router' {
       path: '/profil'
       fullPath: '/profil'
       preLoaderRoute: typeof ProfilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rekaman': {
+      id: '/rekaman'
+      path: '/rekaman'
+      fullPath: '/rekaman'
+      preLoaderRoute: typeof RekamanRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -210,6 +230,7 @@ const rootRouteChildren: RootRouteChildren = {
   BelajarRoute: BelajarRouteWithChildren,
   DashboardRoute: DashboardRoute,
   ProfilRoute: ProfilRoute,
+  RekamanRoute: RekamanRoute,
   ResetPasswordRoute: ResetPasswordRoute,
 }
 export const routeTree = rootRouteImport

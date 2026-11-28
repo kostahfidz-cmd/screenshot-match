@@ -35,3 +35,6 @@ use the editor.
 - Keep curriculum, progress calculations, and metadata in separate browser-safe modules; no Quran verse content belongs in static lesson fixtures.
 - Persist per-user practice completion in Cloud under owner-scoped RLS; compute visible statistics from those rows instead of demo data or local storage.
 - Installability is manifest-only until offline use is explicitly requested; no service worker should cache the learning app in previews.
+- Assess recitation audio directly through an authenticated AI Gateway server function; never infer phonetic correctness from transcription or change self-rated completion based on AI output.
+- Normalize browser-recorded and uploaded audio to validated mono PCM WAV before inference; keep recordings and feedback session-only to avoid retaining sensitive voice data.
+- Map original PDF anatomy crops to letter IDs in a browser-safe asset module; preserve source page attribution rather than substituting generated anatomy.

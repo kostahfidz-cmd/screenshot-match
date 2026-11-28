@@ -8,7 +8,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import { pageHead } from '@/lib/metadata';
-export const Route=createFileRoute('/profil')({head:()=>pageHead('Profil Saya','Kelola nama panggilan dan target belajar harian My Tahsin. Simpan progres latihan dengan akun pribadi.'),component:Profile});
+export const Route=createFileRoute('/profil')({head:()=>pageHead('Profil Saya','Kelola nama panggilan dan target belajar harian QIRA’A. Simpan progres latihan dengan akun pribadi.'),component:Profile});
 function Profile(){const {user,openAuth,ready}=useAuth();const {profile}=useLearning();const [name,setName]=useState('');const [target,setTarget]=useState(15);const [busy,setBusy]=useState(false);const queryClient=useQueryClient();
 useEffect(()=>{if(profile){setName(profile.display_name);setTarget(profile.daily_target);}},[profile]);
 async function save(e:React.FormEvent){e.preventDefault();if(!user)return;setBusy(true);const {error}=await supabase.from('profiles').update({display_name:name.trim(),daily_target:target}).eq('id',user.id);setBusy(false);if(error)toast.error('Profil belum tersimpan. Coba lagi.');else{void queryClient.invalidateQueries({queryKey:['learning','profile']});toast.success('Profil dan target tersimpan');}}

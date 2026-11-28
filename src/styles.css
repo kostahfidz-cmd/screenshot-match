@@ -231,3 +231,25 @@ progress::-moz-progress-bar { background: var(--theme,var(--primary)); }
   .section-heading > a { flex-shrink: 0; }
   .welcome-row { align-items: flex-start; }
 }
+
+/* Audio practice and source illustrations */
+.mobile-brand { display: none; }
+.recitation-section { max-width: 850px; margin-top: 32px; padding-top: 25px; border-top: 1px solid var(--border); }
+.recitation-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.recitation-preview { margin-top: 20px; padding: 14px 0; border-block: 1px solid var(--border); }
+.recitation-feedback { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border); overflow-wrap: anywhere; }
+.feedback-item { padding: 16px 20px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); }
+.makhraj-detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 290px); gap: 28px; align-items: start; }
+.makhraj-figure { min-width: 0; }
+.makhraj-figure img { display: block; width: 100%; height: auto; aspect-ratio: 714 / 720; object-fit: contain; border: 1px solid var(--border); border-radius: 8px; }
+.makhraj-figure figcaption { margin-top: 8px; font-size: 10px; line-height: 1.8; color: var(--muted-foreground); text-align: center; }
+@media (max-width:700px) {
+  .mobile-brand { display: block; }
+  .desktop-page-title { display: none; }
+  .makhraj-detail { grid-template-columns: 1fr; gap: 20px; }
+  .makhraj-figure { width: min(100%, 290px); margin-inline: auto; }
+  .recitation-controls > button { flex: 1 1 150px; }
+  .recitation-section > button { max-width: 100%; white-space: normal; height: auto; min-height: 40px; }
+  .mobile-nav a { width: 20%; }
+}
+@media (prefers-reduced-motion:reduce) { .recitation-section .animate-spin { animation: none; } }

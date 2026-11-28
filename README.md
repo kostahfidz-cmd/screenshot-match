@@ -1,4 +1,4 @@
-# My Tahsin
+# QIRA'A
 
 Aplikasi belajar Al-Qur’an mandiri, mobile-first, bahasa Indonesia.
 
@@ -14,10 +14,10 @@ Aplikasi belajar Al-Qur’an mandiri, mobile-first, bahasa Indonesia.
 
 ## Asumsi dan batasan
 - Template Lovable menggunakan **TanStack Start + TypeScript + Tailwind v4 + shadcn**, bukan Next.js. Kerangka yang diwajibkan platform dipertahankan. React Query dipakai untuk state akun dan data; Zustand belum dibutuhkan pada Sprint 1.
-- PDF “My Tahsin” belum dilampirkan. Warna mengikuti nilai perkiraan brief, bukan hasil color-picker PDF. Ilustrasi beranda dibuat khusus; gambar anatomi, kesalahan spesifik, latihan kata/ayat, dan audio dari PDF **belum diambil atau direka**.
+- PDF sumber telah diambil dari Google Drive yang diberikan. Warna mengikuti nilai perkiraan brief, bukan hasil color-picker PDF. Ilustrasi beranda dibuat khusus; 31 ilustrasi makhraj asli telah dipetakan ke halaman huruf. Materi latihan ayat dan audio PDF belum diterapkan.
 - Jumlah “29 halaman huruf” di brief tidak konsisten dengan rincian 3+6+18+4=31. Semua item yang disebutkan dipertahankan: 31 modul huruf/variasi mad ditambah satu Ghunnah. Ini mencakup 29 identitas huruf dasar bila Alif dihitung, dengan Ya/Wau memiliki variasi mad tersendiri.
 - Suku kata latihan adalah materi pengucapan, **bukan kutipan ayat Al-Qur’an**. Tidak ada ayat yang dikarang atau dihardcode.
-- “Lancar” merupakan penilaian mandiri; belum ada penilaian suara atau fonetik otomatis.
+- “Lancar” tetap penilaian mandiri; umpan balik AI tidak mengubah tanda ini.
 - Menit belajar dihitung dari waktu halaman huruf terlihat hingga latihan ditandai lancar; waktu di tab tersembunyi tidak dihitung. Bukan pengukuran seluruh aktivitas aplikasi. Pembatalan tanda menghapus progres dan waktu terkait.
 - Hari/streak menggunakan Asia/Jakarta. Target awal 15 menit dan pengaturan 5–60 menit adalah asumsi MVP.
 - Statistik kosong bernilai nol; tidak ada data progres palsu.
@@ -43,4 +43,10 @@ bunx vitest run --maxWorkers=2
 Email confirmation tetap aktif. Pendaftaran tidak berarti sudah masuk; klik tautan email dahulu. Google menggunakan layanan login terkelola. Profil otomatis dibuat melalui trigger signup. `profiles` hanya dibaca/diubah pemilik, `lesson_progress` hanya dibaca/ditambah/dihapus pemilik. Materi `letters` publik, tanpa hak ubah untuk klien.
 
 ## Publikasi
-Publikasikan dari Lovable. Sertakan konfigurasi publik Cloud yang dibuat platform; tidak ada private key dalam klien. Manifest memakai origin aplikasi, sehingga bekerja pada domain terbit. Deploy Vercel + Next.js tidak berlaku pada template TanStack Start ini. Provider AI/Quran dan uji performa Lighthouse penuh baru menjadi bagian sprint lanjut, bukan hasil Sprint 1.
+Publikasikan dari Lovable. Sertakan konfigurasi publik Cloud yang dibuat platform; tidak ada private key dalam klien. Manifest memakai origin aplikasi, sehingga bekerja pada domain terbit. Deploy Vercel + Next.js tidak berlaku pada template TanStack Start ini. Provider Quran dan uji Lighthouse penuh masih menunggu sprint berikutnya.
+
+## Rekaman bacaan AI
+- Santri yang masuk dapat merekam mikrofon atau mengunggah audio (1–60 detik, maksimal 20 MB). Audio dinormalisasi ke WAV mono 16 kHz dan divalidasi kembali di server.
+- Persetujuan eksplisit diperlukan sebelum audio dikirim. Audio dan hasil tidak disimpan oleh aplikasi; tersedia hanya selama sesi halaman.
+- Model `google/gemini-3.8-flash` mendengar audio langsung melalui AI Gateway dengan validasi akun. Umpan balik menyebut bunyi, hukum, perkiraan waktu, dan latihan; tidak menjamin kebenaran makhraj dan tidak menggantikan guru.
+- Referensi gambar: Drive file `1PfgTd3jyLKgZCwOVGGy7F4_zv5sJ26s9`, ilustrasi asli halaman 6–66; bagian ghunnah pada halaman 69 tidak memuat ilustrasi anatomi.
