@@ -1,11 +1,12 @@
 # My Tahsin
 
-## Sprint 1 — in progress
-- [ ] Design system, home and learning navigation
-- [ ] Email / Google accounts and private profiles
-- [ ] Letter curriculum from supplied table, lesson pages and saved practice progress
-- [ ] Live progress dashboard and installable app metadata
-- [ ] Tests, mobile / desktop verification and README assumptions
+## Sprint 1 — delivered foundation (PDF-dependent material pending)
+- [x] Design system, home and learning navigation
+- [x] Email / Google accounts and private profiles (provider settings enabled; hosted login flows not fully exercised)
+- [x] Letter curriculum from supplied table, lesson pages and saved practice progress
+- [x] Live progress dashboard and installable app metadata
+- [x] Tests, mobile / desktop verification and README assumptions
+- [x] Signed-in profile save/readback and practice save/readback/undo verified with a temporary test account
 
 ## Next sprints (not part of Sprint 1 delivery)
 - Sprint 2: Quran.com provider, 604-page QCF mushaf, audio and bookmarks
