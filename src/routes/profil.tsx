@@ -1,0 +1,15 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { useEffect,useState } from 'react';
+import { Save,LogOut,UserRound } from 'lucide-react';
+import { useQueryClient } from '@tanstack/react-query';
+import { useAuth } from '@/components/auth-provider';
+import { useLearning } from '@/hooks/use-learning';
+import { supabase } from '@/integrations/supabase/client';
+import { Button } from '@/components/ui/button';
+import { toast } from 'sonner';
+import { pageHead } from '@/lib/metadata';
+export const Route=createFileRoute('/profil')({head:()=>pageHead('Profil Saya','Kelola nama panggilan dan target belajar harian My Tahsin. Simpan progres latihan dengan akun pribadi.'),component:Profile});
+function Profile(){const {user,openAuth,ready}=useAuth();const {profile}=useLearning();const [name,setName]=useState('');const [target,setTarget]=useState(15);const [busy,setBusy]=useState(false);const queryClient=useQueryClient();
+useEffect(()=>{if(profile){setName(profile.display_name);setTarget(profile.daily_target);}},[profile]);
+async function save(e:React.FormEvent){e.preventDefault();if(!user)return;setBusy(true);const {error}=await supabase.from('profiles').update({display_name:name.trim(),daily_target:target}).eq('id',user.id);setBusy(false);if(error)toast.error('Profil belum tersimpan. Coba lagi.');else{void queryClient.invalidateQueries({queryKey:['learning','profile']});toast.success('Profil dan target tersimpan');}}
+return <main className="page"><h1 className="text-3xl">Profil Saya</h1><p className="mt-2 text-xs text-muted-foreground">Satu akun untuk setiap langkah belajarmu.</p>{!ready?<p className="mt-8 text-muted-foreground">Memuat akun…</p>:!user?<section className="my-12 max-w-md"><span className="brand-mark mb-4"><UserRound/></span><h2 className="text-2xl">Bismillah, mulai perjalananmu.</h2><p className="my-4 text-sm leading-7 text-muted-foreground">Simpan progres huruf, tentukan target harian, dan lanjutkan belajar kapan saja.</p><Button className="h-11" onClick={openAuth}>Masuk atau buat akun</Button></section>:<form className="profile-form" onSubmit={save}><label>Nama panggilan<input value={name} onChange={e=>setName(e.target.value)} maxLength={60} required/></label><label>Email<input value={user.email??''} readOnly className="text-muted-foreground"/></label><label>Target belajar harian <span className="font-normal text-muted-foreground">{target} menit</span><input type="range" min="5" max="60" step="5" value={target} onChange={e=>setTarget(Number(e.target.value))} className="accent-primary"/><span className="flex justify-between text-[10px] font-normal text-muted-foreground"><span>5 menit</span><span>60 menit</span></span></label><Button className="h-11 w-fit" disabled={busy}><Save/>{busy?'Menyimpan…':'Simpan profil'}</Button><div className="mt-5 border-t border-border pt-5"><Button variant="outline" type="button" onClick={async()=>{const {error}=await supabase.auth.signOut();if(error)toast.error('Belum berhasil keluar. Coba lagi.');}}><LogOut/>Keluar dari akun</Button></div></form>}</main>;}

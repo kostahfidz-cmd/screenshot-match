@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep the TanStack Start file router; the learning parent renders Outlet and content lives in leaf routes so lesson navigation remains typed and nested correctly.
+- Keep the shared shell and the single auth listener at the root; invalidate user queries only on identity changes to avoid stale private data or token-refresh storms.
+- Keep curriculum, progress calculations, and metadata in separate browser-safe modules; no Quran verse content belongs in static lesson fixtures.
+- Persist per-user practice completion in Cloud under owner-scoped RLS; compute visible statistics from those rows instead of demo data or local storage.
+- Installability is manifest-only until offline use is explicitly requested; no service worker should cache the learning app in previews.

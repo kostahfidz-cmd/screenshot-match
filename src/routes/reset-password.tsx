@@ -1,0 +1,10 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { useEffect,useState } from 'react';
+import { supabase } from '@/integrations/supabase/client';
+import { Button } from '@/components/ui/button';
+import { pageHead } from '@/lib/metadata';
+export const Route=createFileRoute('/reset-password')({head:()=>pageHead('Atur Ulang Kata Sandi','Atur kata sandi baru untuk kembali belajar bersama My Tahsin.'),component:ResetPassword});
+function ResetPassword(){const [recovery,setRecovery]=useState(false);const [password,setPassword]=useState('');const [confirm,setConfirm]=useState('');const [message,setMessage]=useState('');const [busy,setBusy]=useState(false);const [done,setDone]=useState(false);
+useEffect(()=>{const params=new URLSearchParams(window.location.hash.slice(1));if(params.get('type')==='recovery')setRecovery(true);},[]);
+async function submit(e:React.FormEvent){e.preventDefault();if(password!==confirm){setMessage('Kedua kata sandi harus sama.');return;}setBusy(true);const {error}=await supabase.auth.updateUser({password});setBusy(false);if(error)setMessage('Tautan tidak berlaku atau kata sandi tidak diterima. Minta tautan baru.');else{setDone(true);setMessage('Kata sandi berhasil diperbarui. Anda bisa kembali belajar.');}}
+return <main className="page"><h1 className="text-3xl">Atur ulang kata sandi</h1>{recovery&&!done?<form className="auth-form max-w-sm" onSubmit={submit}><label>Kata sandi baru<input type="password" minLength={8} required autoComplete="new-password" value={password} onChange={e=>setPassword(e.target.value)}/></label><label>Ulangi kata sandi<input type="password" minLength={8} required autoComplete="new-password" value={confirm} onChange={e=>setConfirm(e.target.value)}/></label><Button disabled={busy}>{busy?'Menyimpan…':'Simpan kata sandi'}</Button></form>:<p className="mt-5 text-muted-foreground">{done?message:'Buka tautan pemulihan dari email Anda untuk mengatur kata sandi baru.'}</p>}{message&&!done&&<p className="mt-4 text-destructive" role="alert">{message}</p>}</main>;}

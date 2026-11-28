@@ -10,33 +10,123 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BelajarRouteImport } from './routes/belajar'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as ProfilRouteImport } from './routes/profil'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as BelajarIndexRouteImport } from './routes/belajar.index'
+import { Route as BelajarRangkumanRouteImport } from './routes/belajar.rangkuman'
+import { Route as BelajarMakhrajHurufRouteImport } from './routes/belajar.$makhraj.$huruf'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BelajarRoute = BelajarRouteImport.update({
+  id: '/belajar',
+  path: '/belajar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfilRoute = ProfilRouteImport.update({
+  id: '/profil',
+  path: '/profil',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BelajarIndexRoute = BelajarIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => BelajarRoute,
+} as any)
+const BelajarRangkumanRoute = BelajarRangkumanRouteImport.update({
+  id: '/rangkuman',
+  path: '/rangkuman',
+  getParentRoute: () => BelajarRoute,
+} as any)
+const BelajarMakhrajHurufRoute = BelajarMakhrajHurufRouteImport.update({
+  id: '/$makhraj/$huruf',
+  path: '/$makhraj/$huruf',
+  getParentRoute: () => BelajarRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/belajar': typeof BelajarRouteWithChildren
+  '/dashboard': typeof DashboardRoute
+  '/profil': typeof ProfilRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/belajar/rangkuman': typeof BelajarRangkumanRoute
+  '/belajar/': typeof BelajarIndexRoute
+  '/belajar/$makhraj/$huruf': typeof BelajarMakhrajHurufRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/profil': typeof ProfilRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/belajar/rangkuman': typeof BelajarRangkumanRoute
+  '/belajar': typeof BelajarIndexRoute
+  '/belajar/$makhraj/$huruf': typeof BelajarMakhrajHurufRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/belajar': typeof BelajarRouteWithChildren
+  '/dashboard': typeof DashboardRoute
+  '/profil': typeof ProfilRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/belajar/rangkuman': typeof BelajarRangkumanRoute
+  '/belajar/': typeof BelajarIndexRoute
+  '/belajar/$makhraj/$huruf': typeof BelajarMakhrajHurufRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/belajar'
+    | '/dashboard'
+    | '/profil'
+    | '/reset-password'
+    | '/belajar/rangkuman'
+    | '/belajar/'
+    | '/belajar/$makhraj/$huruf'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/dashboard'
+    | '/profil'
+    | '/reset-password'
+    | '/belajar/rangkuman'
+    | '/belajar'
+    | '/belajar/$makhraj/$huruf'
+  id:
+    | '__root__'
+    | '/'
+    | '/belajar'
+    | '/dashboard'
+    | '/profil'
+    | '/reset-password'
+    | '/belajar/rangkuman'
+    | '/belajar/'
+    | '/belajar/$makhraj/$huruf'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BelajarRoute: typeof BelajarRouteWithChildren
+  DashboardRoute: typeof DashboardRoute
+  ProfilRoute: typeof ProfilRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +138,79 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/belajar': {
+      id: '/belajar'
+      path: '/belajar'
+      fullPath: '/belajar'
+      preLoaderRoute: typeof BelajarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profil': {
+      id: '/profil'
+      path: '/profil'
+      fullPath: '/profil'
+      preLoaderRoute: typeof ProfilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/belajar/': {
+      id: '/belajar/'
+      path: '/'
+      fullPath: '/belajar/'
+      preLoaderRoute: typeof BelajarIndexRouteImport
+      parentRoute: typeof BelajarRoute
+    }
+    '/belajar/rangkuman': {
+      id: '/belajar/rangkuman'
+      path: '/rangkuman'
+      fullPath: '/belajar/rangkuman'
+      preLoaderRoute: typeof BelajarRangkumanRouteImport
+      parentRoute: typeof BelajarRoute
+    }
+    '/belajar/$makhraj/$huruf': {
+      id: '/belajar/$makhraj/$huruf'
+      path: '/$makhraj/$huruf'
+      fullPath: '/belajar/$makhraj/$huruf'
+      preLoaderRoute: typeof BelajarMakhrajHurufRouteImport
+      parentRoute: typeof BelajarRoute
+    }
   }
 }
 
+interface BelajarRouteChildren {
+  BelajarRangkumanRoute: typeof BelajarRangkumanRoute
+  BelajarIndexRoute: typeof BelajarIndexRoute
+  BelajarMakhrajHurufRoute: typeof BelajarMakhrajHurufRoute
+}
+
+const BelajarRouteChildren: BelajarRouteChildren = {
+  BelajarRangkumanRoute: BelajarRangkumanRoute,
+  BelajarIndexRoute: BelajarIndexRoute,
+  BelajarMakhrajHurufRoute: BelajarMakhrajHurufRoute,
+}
+
+const BelajarRouteWithChildren =
+  BelajarRoute._addFileChildren(BelajarRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BelajarRoute: BelajarRouteWithChildren,
+  DashboardRoute: DashboardRoute,
+  ProfilRoute: ProfilRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795865191024,
+      "tag": "0000_tahsin_curriculum_and_progress",
+      "breakpoints": true
+    }
+  ]
+}

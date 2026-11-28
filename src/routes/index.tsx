@@ -1,23 +1,30 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { ArrowRight, Flame, AudioLines, Bookmark, Lightbulb, Sparkles, Target, Heart, Check, ChevronRight, ShieldCheck } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { useLearning } from '@/hooks/use-learning';
+import { makhrajGroups, letters, practiceIds } from '@/lib/curriculum';
+import { studyStats, groupProgress, dayKey } from '@/lib/learning';
+import { pageHead } from '@/lib/metadata';
+import book from '@/assets/my-tahsin-book.asset.json';
+export const Route=createFileRoute('/')({head:()=>pageHead('Beranda','Belajar tahsin, tajwid, dan makharijul huruf secara mandiri. Mulai perjalanan dekat dengan Al-Qur’an bersama My Tahsin.'),component:Home});
+function Home() {
+  const {rows,profile}=useLearning();const stats=studyStats(rows);const target=profile?.daily_target??15;
+  const name=profile?.display_name?.trim().split(' ')[0]||'Sahabat';
+  const recent=rows.find(r=>!practiceIds.every(id=>rows.some(p=>p.letter_id===r.letter_id&&p.practice_id===id)));
+  const nextLetter=letters.find(l=>l.id===recent?.letter_id)??letters.find(l=>l.id==='hamzah')??letters[0];
+  const group=makhrajGroups.find(g=>g.id===nextLetter?.makhraj);
+  const now=new Date(); const day=Number(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Jakarta',weekday:'short'}).format(now)==='Sun'?7:['Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Jakarta',weekday:'short'}).format(now))+1);
+  return <main className="page home-page"><div className="welcome-row"><div><h1>Assalamu’alaikum, {name} <span className="text-xl">👋</span></h1><p>Semoga hari ini menjadi langkah baik dalam perjalanan belajarmu.</p></div><span className="streak-pill"><Flame/>{stats.streak} hari istiqamah</span></div>
+    <section className="welcome-banner"><div className="banner-copy"><div className="banner-eyebrow"><Sparkles size={12}/>Bismillah, mulai dari sini</div><h2>Dekat dengan Al-Qur’an,<br/>satu langkah setiap hari.</h2><p>Perbaiki bacaan, kuatkan hafalan, dan pahami maknanya.</p><Button asChild className="h-10 rounded-lg px-5 text-xs"><Link to="/belajar">Mulai belajar<ArrowRight/></Link></Button></div><img className="banner-image" src={book.url} alt="Ilustrasi Al-Qur’an terbuka di atas rehal dengan daun hijau" fetchPriority="high"/></section>
+    <section className="mt-7"><div className="section-heading"><div><h2>Perjalanan belajarmu</h2><p>Tiga langkah untuk semakin dekat dengan Al-Qur’an.</p></div></div><div className="pillar-grid">
+      <article className="pillar-card theme-halq"><div className="pillar-top"><span className="pillar-icon"><AudioLines/></span><span className="text-[9px] font-bold text-primary">MULAI DI SINI</span></div><h3>Tahsin & Tajwid</h3><p>Kenali huruf dan sempurnakan<br className="hidden lg:block"/> setiap bacaanmu.</p><Button asChild variant="ghost" className="card-link"><Link to="/belajar">Pelajari huruf<ArrowRight/></Link></Button></article>
+      <article className="pillar-card theme-lisan"><div className="pillar-top"><span className="pillar-icon"><Bookmark/></span><span className="soon">SEGERA</span></div><h3>Hafalan</h3><p>Hafalkan ayat, jaga ingatan<br className="hidden lg:block"/> dengan muraja’ah.</p><span className="card-link inline-flex items-center text-muted-foreground">Menanti langkah berikutnya</span></article>
+      <article className="pillar-card theme-syafatan"><div className="pillar-top"><span className="pillar-icon"><Lightbulb/></span><span className="soon">SEGERA</span></div><h3>Pemahaman</h3><p>Temukan makna dan hikmah<br className="hidden lg:block"/> untuk kehidupan sehari-hari.</p><span className="card-link inline-flex items-center text-muted-foreground">Menanti langkah berikutnya</span></article>
+    </div></section>
+    <div className="home-columns"><div><section><div className="section-heading"><div><h2>Kenali makharijul huruf</h2><p>Lima tempat keluarnya huruf, satu bacaan yang lebih baik.</p></div><Button asChild variant="link" className="h-7 px-0 text-[10px]"><Link to="/belajar">Lihat semua<ArrowRight/></Link></Button></div><div className="makhraj-grid">{makhrajGroups.map(g=>{const p=groupProgress(g.id,rows);return <Link key={g.id} to="/belajar" hash={g.id} className={`makhraj-card theme-${g.theme}`}><span className="makhraj-arabic" lang="ar">{g.symbol}</span><h3>{g.name}</h3><p>{g.description}</p><div className="progress-track"><progress value={p.done} max={p.total} aria-label={`Progres ${g.name}`}/></div><span className="progress-caption">{p.percent}% dipelajari</span></Link>;})}</div></section>
+      {nextLetter&&group&&<section className={`continue-card theme-${group.theme}`}><span className="continue-letter" lang="ar">{nextLetter.arabic}</span><div className="min-w-0 flex-1"><div className="mb-1 text-[9px] font-extrabold text-muted-foreground">{rows.length?'LANJUTKAN BELAJAR':'LANGKAH PERTAMAMU'}</div><h3>Huruf {nextLetter.name} <span className="text-muted-foreground">· {group.name}</span></h3><p>{nextLetter.location} · {rows.length?'Selesaikan latihanmu':'Kenali makhraj dan sifat huruf'}</p></div><Button asChild size="icon" variant="secondary" className="rounded-full" aria-label={`Pelajari ${nextLetter.name}`}><Link to="/belajar/$makhraj/$huruf" params={{makhraj:nextLetter.makhraj,huruf:nextLetter.id}}><ChevronRight/></Link></Button></section>}
+      <div className="mt-5 flex items-center justify-between text-[11px]"><span className="text-muted-foreground">{stats.letters} modul selesai · {stats.practices} latihan lancar</span><Button asChild variant="link" className="h-6 px-0 text-[10px]"><Link to="/dashboard">Lihat progres<ArrowRight/></Link></Button></div>
+    </div><aside className="home-right"><section className="target-card"><div className="target-top"><h3>Target hari ini</h3><Target/></div><div className="target-values"><strong>{stats.minutes}</strong><span>/ {target} menit belajar</span></div><div className="progress-track"><progress value={stats.minutes} max={target} aria-label="Target belajar harian"/></div><p>{stats.minutes>=target?'Masya Allah, target hari ini tercapai!':'Luangkan waktu sejenak untuk bacaan yang lebih baik. Kamu bisa!'} <span className="text-primary">♡</span></p><div className="week-dots">{['S','S','R','K','J','S','M'].map((label,i)=>{const date=new Date(now);date.setUTCDate(date.getUTCDate()-day+1+i);const done=rows.some(r=>dayKey(new Date(r.completed_at))===dayKey(date));return <div key={i} className={`week-day ${done?'done':''} ${i===day-1?'today':''}`}><i>{done?<Check size={11}/>:i===day-1?'•':''}</i>{label}</div>;})}</div><Button asChild variant="link" className="mt-3 h-5 px-0 text-[10px]"><Link to="/profil">Atur target<ArrowRight/></Link></Button></section><div className="gentle-note"><h4><Heart/>Pengingat kecil</h4><p>Tidak perlu terburu-buru. Bacaan yang baik tumbuh dari latihan yang sabar dan konsisten.</p></div></aside></div>
+    <footer className="bottom-note"><ShieldCheck/>Alat bantu belajar, bukan pengganti talaqqi dengan guru.</footer>
+  </main>;
 }
