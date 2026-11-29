@@ -38,3 +38,4 @@ use the editor.
 - Assess recitation audio directly through an authenticated AI Gateway server function; never infer phonetic correctness from transcription or change self-rated completion based on AI output.
 - Normalize browser-recorded and uploaded audio to validated mono PCM WAV before inference; keep recordings and feedback session-only to avoid retaining sensitive voice data.
 - Map original PDF anatomy crops to letter IDs in a browser-safe asset module; preserve source page attribution rather than substituting generated anatomy.
+- Keep PDF lesson supplements in a separate browser-safe module with source page numbers; render word and verse crops as PNG to preserve the source's Arabic glyphs, vowel marks, and letter highlights.

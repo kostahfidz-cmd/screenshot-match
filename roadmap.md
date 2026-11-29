@@ -15,10 +15,14 @@
 - Sprint 5: advanced statistics and polishing
 
 ## Waiting on external material
-- PDF-specific verse exercises and mistake content: source PDF received; broader lesson expansion is outside this request.
+- PDF content beyond the supplied letter lessons: future expansion outside this request.
 - Quran.com / transcription service access: required for later provider integrations.
 
 ## Current request
+- [x] Simplify illustration captions and add Ruq’ah Arabic makhraj titles on home
+- [x] Verify all makhraj anatomy images use PNG
+- [x] Add common mistakes and word/verse exercises for every lesson from the supplied PDF (28 letters have 3 mistakes and 3 verses; mad and ghunnah preserve the PDF’s missing-section boundaries)
+- [x] Verify expanded lesson content and layout
 - [x] QIRA'A by quranmudah.id identity across the app
 - [x] Recording/upload with authenticated AI audio tajwid feedback
 - [x] Original makhraj images from supplied Drive PDF (31 illustrations; ghunnah page has no anatomy image)

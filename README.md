@@ -14,9 +14,9 @@ Aplikasi belajar Al-Qur’an mandiri, mobile-first, bahasa Indonesia.
 
 ## Asumsi dan batasan
 - Template Lovable menggunakan **TanStack Start + TypeScript + Tailwind v4 + shadcn**, bukan Next.js. Kerangka yang diwajibkan platform dipertahankan. React Query dipakai untuk state akun dan data; Zustand belum dibutuhkan pada Sprint 1.
-- PDF sumber telah diambil dari Google Drive yang diberikan. Warna mengikuti nilai perkiraan brief, bukan hasil color-picker PDF. Ilustrasi beranda dibuat khusus; 31 ilustrasi makhraj asli telah dipetakan ke halaman huruf. Materi latihan ayat dan audio PDF belum diterapkan.
+- PDF sumber telah diambil dari Google Drive yang diberikan. Warna mengikuti nilai perkiraan brief, bukan hasil color-picker PDF. Ilustrasi beranda dibuat khusus; 31 ilustrasi makhraj asli berformat PNG telah dipetakan ke halaman huruf. Latihan kata dan ayat ditampilkan sebagai potongan PNG asli PDF agar tulisan Arab, harakat, dan sorotan huruf terjaga; audio PDF belum diterapkan.
 - Jumlah “29 halaman huruf” di brief tidak konsisten dengan rincian 3+6+18+4=31. Semua item yang disebutkan dipertahankan: 31 modul huruf/variasi mad ditambah satu Ghunnah. Ini mencakup 29 identitas huruf dasar bila Alif dihitung, dengan Ya/Wau memiliki variasi mad tersendiri.
-- Suku kata latihan adalah materi pengucapan, **bukan kutipan ayat Al-Qur’an**. Tidak ada ayat yang dikarang atau dihardcode.
+- Empat latihan suku kata adalah materi pengucapan, **bukan kutipan ayat Al-Qur’an**. Latihan tambahan kata/ayat bersumber dari PDF, tanpa transkripsi ayat buatan. Kesalahan umum tersedia untuk 28 huruf pada halaman lanjutan; tiga huruf mad hanya memiliki latihan membaca dan Ghunnah hanya memiliki contoh hukum dengung di PDF, tanpa bagian kesalahan umum atau latihan ayat terpisah.
 - “Lancar” tetap penilaian mandiri; umpan balik AI tidak mengubah tanda ini.
 - Menit belajar dihitung dari waktu halaman huruf terlihat hingga latihan ditandai lancar; waktu di tab tersembunyi tidak dihitung. Bukan pengukuran seluruh aktivitas aplikasi. Pembatalan tanda menghapus progres dan waktu terkait.
 - Hari/streak menggunakan Asia/Jakarta. Target awal 15 menit dan pengaturan 5–60 menit adalah asumsi MVP.

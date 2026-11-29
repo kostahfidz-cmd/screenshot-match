@@ -6,6 +6,7 @@
   --font-sans: 'Nunito', sans-serif;
   --font-display: 'Baloo 2', sans-serif;
   --font-arabic: 'Amiri Quran', serif;
+  --font-ruqah: 'Aref Ruqaa', serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -131,6 +132,7 @@
 .makhraj-card { min-width: 0; padding: 17px 7px 12px; border-radius: 12px; border: 1px solid color-mix(in oklch,var(--theme) 18%,var(--border)); background: var(--card); text-align: center; display: block; transition: transform .2s,box-shadow .2s; }
 .makhraj-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-soft); }
 .makhraj-arabic { font-family: var(--font-arabic); font-size: 31px; height: 50px; display: grid; place-items: center; color: var(--theme); background: var(--theme-soft); border-radius: 10px; width: 57px; margin: 0 auto 10px; }
+.makhraj-title-arabic { font-family: var(--font-ruqah); font-size: 26px; font-weight: 700; line-height: 1.9; min-height: 55px; display: block; color: var(--theme); margin-bottom: 8px; direction: rtl; }
 .makhraj-card h3 { font-size: 14px; color: var(--theme); white-space: nowrap; }
 .makhraj-card p { font-size: 9px; color: var(--muted-foreground); margin: 1px 0 12px; }
 .progress-track { height: 5px; overflow: hidden; border-radius: 9px; background: var(--muted); }
